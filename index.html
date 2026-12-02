@@ -482,6 +482,9 @@
 
         // A play-once clip finished: start the next one, or fade out to the end screen after the outro.
         function clipFinished() {
+            // While advance() swaps players, the outgoing clip can still fire "ended". `step` already
+            // points at the next clip then, so on the last section this would wrongly call end().
+            if (switching) return;
             if (isLastStep()) end();
             else advance();
         }
